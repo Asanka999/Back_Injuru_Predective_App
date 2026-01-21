@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Cricket Back Injury Early Warning System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.18.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="main-header">
+            <h1>🏏 Advanced Cricket Back Injury Early Warning System</h1>
+            <p>Scientific Version with ML Calibration & Statistical Validation</p>
+            <div class="badges">
+                <span class="scientific-badge">✓ Evidence-Based Weighted Scoring</span>
+                <span class="scientific-badge">✓ Non-Linear Risk Curves</span>
+                <span class="scientific-badge">✓ ML Calibration</span>
+                <span class="scientific-badge">✓ Publication-Ready</span>
+            </div>
+            <p style="font-size: 0.9rem; margin-top: 1rem;">Research by Y.M. V A D Yapa (19 APE 4215) | Sabaragamuwa University of Sri Lanka</p>
+        </div>
+
+        <div class="info-box">
+            <strong>🔬 Scientific Methodology:</strong> This system uses evidence-based weighted scoring with non-linear risk curves and machine learning calibration.
+        </div>
+
+        <hr>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>📋 Research Information</h3>
+                    <div class="info-card">
+                        <p><strong>Institution:</strong> Sabaragamuwa University of Sri Lanka</p>
+                        <p><strong>Researcher:</strong> Y.M. V A D Yapa (19 APE 4215)</p>
+                        <p><strong>Supervisor:</strong> Mrs. WKDSA Wickramarachchi</p>
+                        <p><strong>Version:</strong> 2.0 (Scientific)</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>⚖️ Evidence-Based Weights</h3>
+                    <ul class="weight-list">
+                        <li>Training Workload: 30%</li>
+                        <li>Previous Injury: 25%</li>
+                        <li>Recovery: 10%</li>
+                        <li>Sleep/Fatigue: 10%</li>
+                        <li>Core Strength: 10%</li>
+                        <li>Flexibility: 5%</li>
+                        <li>BMI/Posture: 5%</li>
+                        <li>Age: 5%</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>📚 Key References</h3>
+                    <ul class="reference-list">
+                        <li>Dennis et al. (2005) - Workload</li>
+                        <li>Orchard et al. (2009) - Injury history</li>
+                        <li>Gabbett (2016) - Recovery</li>
+                        <li>Hulin et al. (2014) - Non-linear risk</li>
+                        <li>McGill (2010) - Core strength</li>
+                        <li>Milewski et al. (2014) - Sleep</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Form and Results -->
+            <main class="main-section">
+                <div class="two-columns">
+                    <!-- Left Column - Form -->
+                    <div class="form-column">
+                        <h2>👤 Player Assessment Form</h2>
+                        
+                        <form id="assessmentForm">
+                            <section class="form-section">
+                                <h3>📊 Demographics</h3>
+                                <div class="form-group">
+                                    <label for="age">Age (years): <span id="ageValue">25</span></label>
+                                    <input type="range" id="age" min="15" max="40" value="25" class="slider">
+                                </div>
+                                <div class="form-group">
+                                    <label for="height">Height (cm):</label>
+                                    <input type="number" id="height" min="150" max="210" value="175">
+                                </div>
+                                <div class="form-group">
+                                    <label for="weight">Weight (kg):</label>
+                                    <input type="number" id="weight" min="45" max="120" value="70">
+                                </div>
+                                <div class="form-group">
+                                    <label for="role">Playing Role:</label>
+                                    <select id="role">
+                                        <option value="Fast Bowler">Fast Bowler</option>
+                                        <option value="Spin Bowler">Spin Bowler</option>
+                                        <option value="Batsman">Batsman</option>
+                                        <option value="All-rounder">All-rounder</option>
+                                        <option value="Wicketkeeper">Wicketkeeper</option>
+                                    </select>
+                                </div>
+                                <div class="metric-display">
+                                    <strong>BMI:</strong> <span id="bmiDisplay">0.0</span>
+                                </div>
+                            </section>
+
+                            <hr>
+
+                            <section class="form-section">
+                                <h3>🩺 Injury History & Symptoms</h3>
+                                <div class="form-group">
+                                    <label>Previous Back Injury?</label>
+                                    <div class="radio-group">
+                                        <label><input type="radio" name="pastInjury" value="No" checked> No</label>
+                                        <label><input type="radio" name="pastInjury" value="Yes"> Yes</label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="painLevel">Current Pain Level (0-10): <span id="painValue">0</span></label>
+                                    <input type="range" id="painLevel" min="0" max="10" value="0" class="slider">
+                                    <small>0 = No pain, 1-2 = Mild, 3-5 = Moderate, 6-7 = Strong, 8-9 = Intense, 10 = Severe</small>
+                                </div>
+                            </section>
+
+                            <hr>
+
+                            <section class="form-section">
+                                <h3>💪 Training & Workload</h3>
+                                <div class="form-group">
+                                    <label for="trainingHours">Training Hours per Week:</label>
+                                    <input type="number" id="trainingHours" min="0" max="50" value="15">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bowlingWorkload">Bowling Overs per Week:</label>
+                                    <input type="number" id="bowlingWorkload" min="0" max="150" value="20">
+                                </div>
+                                <div class="form-group">
+                                    <label for="matchesPerMonth">Matches per Month:</label>
+                                    <input type="number" id="matchesPerMonth" min="0" max="15" value="4">
+                                </div>
+                                <div class="form-group">
+                                    <label for="recoveryDays">Recovery Days per Week:</label>
+                                    <input type="number" id="recoveryDays" min="0" max="7" value="2">
+                                </div>
+                            </section>
+
+                            <hr>
+
+                            <section class="form-section">
+                                <h3>🏋️ Physical Conditioning</h3>
+                                <div class="form-group">
+                                    <label for="strengthTraining">Strength Training Frequency:</label>
+                                    <select id="strengthTraining">
+                                        <option value="No">No</option>
+                                        <option value="Rarely">Rarely</option>
+                                        <option value="Yes" selected>Yes</option>
+                                        <option value="Regular">Regular</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="coreStrength">Core Strength Assessment:</label>
+                                    <select id="coreStrength">
+                                        <option value="Poor">Poor</option>
+                                        <option value="Average">Average</option>
+                                        <option value="Good" selected>Good</option>
+                                        <option value="Excellent">Excellent</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="flexibilityScore">Flexibility Assessment (1-10): <span id="flexValue">7</span></label>
+                                    <input type="range" id="flexibilityScore" min="1" max="10" value="7" class="slider">
+                                </div>
+                                <div class="form-group">
+                                    <label for="postureScore">Posture Assessment (1-10): <span id="postValue">7</span></label>
+                                    <input type="range" id="postureScore" min="1" max="10" value="7" class="slider">
+                                </div>
+                            </section>
+
+                            <hr>
+
+                            <section class="form-section">
+                                <h3>😴 Recovery & Preparation</h3>
+                                <div class="form-group">
+                                    <label for="sleepHours">Sleep Hours per Night: <span id="sleepValue">7.0</span></label>
+                                    <input type="range" id="sleepHours" min="3" max="12" value="7" step="0.5" class="slider">
+                                </div>
+                                <div class="form-group">
+                                    <label for="warmUp">Warm-up Frequency:</label>
+                                    <select id="warmUp">
+                                        <option value="Never">Never</option>
+                                        <option value="Rarely">Rarely</option>
+                                        <option value="Sometimes">Sometimes</option>
+                                        <option value="Often" selected>Often</option>
+                                        <option value="Always">Always</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="coolDown">Cool-down Frequency:</label>
+                                    <select id="coolDown">
+                                        <option value="Never">Never</option>
+                                        <option value="Rarely">Rarely</option>
+                                        <option value="Sometimes">Sometimes</option>
+                                        <option value="Often" selected>Often</option>
+                                        <option value="Always">Always</option>
+                                    </select>
+                                </div>
+                            </section>
+
+                            <hr>
+
+                            <button type="button" id="calculateBtn" class="calculate-btn">
+                                🎯 Calculate Scientific Risk Assessment
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column - Results -->
+                    <div class="results-column">
+                        <h2>📊 Risk Assessment Results</h2>
+                        <div id="resultsContainer" class="results-container">
+                            <div class="placeholder-message">
+                                <p>👈 Complete the assessment form and click 'Calculate Scientific Risk Assessment'</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
